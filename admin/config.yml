@@ -5,9 +5,6 @@ backend:
 local_backend: false
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
-site_url: "https://YOUR-NETLIFY-SITE.netlify.app"
-display_url: "https://YOUR-NETLIFY-SITE.netlify.app"
-logo_url: "/assets/admin-mark.svg"
 locale: "bn"
 publish_mode: simple
 slug:
