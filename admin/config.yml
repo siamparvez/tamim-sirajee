@@ -1,0 +1,48 @@
+backend:
+  name: git-gateway
+  branch: main
+  squash_merges: true
+local_backend: false
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+site_url: "https://YOUR-NETLIFY-SITE.netlify.app"
+display_url: "https://YOUR-NETLIFY-SITE.netlify.app"
+logo_url: "/assets/admin-mark.svg"
+locale: "bn"
+publish_mode: simple
+slug:
+  encoding: "unicode"
+  clean_accents: true
+  sanitize_replacement: "-"
+collections:
+  - name: "articles"
+    label: "লেখালেখি"
+    label_singular: "লেখা"
+    folder: "content/articles"
+    create: true
+    delete: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}} · {{category}} · {{date}}"
+    sortable_fields: ["date", "title", "category"]
+    view_filters:
+      - label: "প্রবন্ধ"
+        field: "category"
+        pattern: "প্রবন্ধ"
+      - label: "গল্প"
+        field: "category"
+        pattern: "গল্প"
+      - label: "কবিতা"
+        field: "category"
+        pattern: "কবিতা"
+    fields:
+      - { label: "শিরোনাম", name: "title", widget: "string", required: true }
+      - { label: "বিভাগ", name: "category", widget: "select", options: ["প্রবন্ধ", "গল্প", "কবিতা"], default: "প্রবন্ধ" }
+      - { label: "লেখক", name: "author", widget: "string", default: "তামিম শিরাজী" }
+      - { label: "প্রকাশের তারিখ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: true }
+      - { label: "প্রচ্ছদ ছবি", name: "cover_image", widget: "image", required: false }
+      - { label: "সংক্ষিপ্ত পরিচিতি", name: "excerpt", widget: "text", required: false }
+      - { label: "প্রচ্ছদে দেখান", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "প্রকাশিত", name: "published", widget: "boolean", default: true, required: true }
+      - { label: "মূল লেখা", name: "body", widget: "markdown", required: true }
