@@ -23,7 +23,7 @@ async function loadSupabaseArticles(){
   const db=window.supabase.createClient(cfg.url,cfg.anonKey);
   const {data,error}=await db.from('articles').select('title,category,author,published_at,excerpt,cover_url,content,featured').eq('published',true).order('published_at',{ascending:false});
   if(error||!data||!data.length)return false;
-  showArticles(data);return true;
+  const legacy=await loadRepositoryArticles();const titles=new Set(data.map(x=>x.title));const merged=[...data,...(legacy||[]).filter(x=>!titles.has(x.title))];showArticles(merged);return true;
  }catch(e){console.warn('Supabase article loading failed',e);return false;}
 }
 async function loadRepositoryArticles(){
@@ -37,8 +37,8 @@ async function loadRepositoryArticles(){
    if(field(meta,'published').toLowerCase()==='false')return null;
    return {title:field(meta,'title')||f.name.replace('.md',''),category:field(meta,'category')||'প্রবন্ধ',author:field(meta,'author')||'তামিম শিরাজী',published_at:field(meta,'date'),cover_url:field(meta,'cover_image'),excerpt:field(meta,'excerpt'),content:body};
   }))).filter(Boolean).sort((a,b)=>(b.published_at||'').localeCompare(a.published_at||''));
-  showArticles(entries);
- }catch(e){console.warn('Repository article loading failed',e);}
+  return entries;
+ }catch(e){console.warn('Repository article loading failed',e);return [];}
 }
-(async()=>{const loaded=await loadSupabaseArticles();if(!loaded)await loadRepositoryArticles();})();
+(async()=>{const loaded=await loadSupabaseArticles();if(!loaded){const entries=await loadRepositoryArticles();showArticles(entries||[]);}})();
 </script></body></html>
